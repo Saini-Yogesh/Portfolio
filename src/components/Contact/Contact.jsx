@@ -1,4 +1,5 @@
 import React from "react";
+import { FaEnvelope, FaGithub, FaLinkedin, FaUser } from "react-icons/fa6";
 import "./ContactCSS.css";
 
 const Contact = () => {
@@ -20,7 +21,7 @@ const Contact = () => {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <i className="fa-brands fa-linkedin footer-icon"></i>
+                <span className="footer-icon" aria-hidden="true"><FaLinkedin /></span>
               </a>
               <a
                 aria-label="GitHub"
@@ -28,10 +29,10 @@ const Contact = () => {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <i className="fa-brands fa-github footer-icon"></i>
+                <span className="footer-icon" aria-hidden="true"><FaGithub /></span>
               </a>
               <a aria-label="Email Yogesh" href="mailto:yogesh.saini4002@gmail.com">
-                <i className="fa-solid fa-envelope footer-icon"></i>
+                <span className="footer-icon" aria-hidden="true"><FaEnvelope /></span>
               </a>
               <a
                 aria-label="Codolio"
@@ -39,7 +40,7 @@ const Contact = () => {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <i className="fas fa-user footer-icon"></i>
+                <span className="footer-icon" aria-hidden="true"><FaUser /></span>
               </a>
             </div>
           </div>

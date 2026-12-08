@@ -21,7 +21,7 @@
 
 .scroll-to-top-btn:hover {
   background: var(--primary);
-  color: #ffffff;
+  color: var(--on-primary);
   border-color: var(--primary);
   transform: translateY(-3px);
   box-shadow: var(--card-hover-shadow);

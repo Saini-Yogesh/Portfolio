@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { FaBusinessTime } from "react-icons/fa6";
 import "./ExperienceCSS.css";
 import { motion } from "framer-motion";
 
@@ -154,7 +155,7 @@ const Experience = () => {
         whileInView={{ opacity: 1 }}
         transition={{ duration: 0.8, ease: "easeOut" }}
       >
-        <i className="fa-solid fa-business-time"></i> Experience
+        <FaBusinessTime aria-hidden="true" /> Experience
       </motion.h2>
       <motion.div
         className="experience-timeline"

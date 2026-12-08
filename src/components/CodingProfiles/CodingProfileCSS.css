@@ -15,7 +15,7 @@
   gap: 0.75rem;
 }
 
-.coding-profiles-section h2 i {
+.coding-profiles-section h2 svg {
   color: var(--primary);
 }
 

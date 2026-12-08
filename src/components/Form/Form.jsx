@@ -1,4 +1,5 @@
 import React, { useRef, useState } from "react";
+import { FaSpinner, FaUser } from "react-icons/fa6";
 import "./FormCSS.css";
 import { motion } from "framer-motion";
 
@@ -75,7 +76,7 @@ const Form = () => {
           visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
         }}
       >
-        <i className="fa-solid fa-user"></i> Contact Me
+        <FaUser aria-hidden="true" /> Contact Me
       </motion.h2>
 
       <motion.form
@@ -92,7 +93,7 @@ const Form = () => {
         }}
       >
         <div role="status" aria-atomic="true">
-          {status === "sending" && <p className="status-message">Sending your message…</p>}
+          {status === "sending" && <p className="status-message">Sending your messageâ€¦</p>}
           {status === "success" && (
             <p className="status-message success">Message sent successfully!</p>
           )}
@@ -182,10 +183,7 @@ const Form = () => {
         >
           {buttonBlock ? (
             <>
-              <i
-                className="fa fa-spinner fa-spin"
-                style={{ marginRight: "8px" }}
-              ></i>
+              <FaSpinner className="spinner-icon" aria-hidden="true" />
               Sending...
             </>
           ) : (

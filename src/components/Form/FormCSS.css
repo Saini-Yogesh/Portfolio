@@ -27,7 +27,7 @@
   gap: 0.75rem;
 }
 
-.contact-form h2 i {
+.contact-form h2 svg {
   color: var(--primary);
 }
 
@@ -144,15 +144,21 @@
   color: #ef4444;
 }
 
-.status-message i {
-  font-size: 1.1rem;
+.spinner-icon {
+  animation: form-spin 0.9s linear infinite;
+}
+
+@keyframes form-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .contact-form button {
   align-self: flex-start;
   padding: 0.8rem 2.25rem;
   background: var(--primary);
-  color: #ffffff;
+  color: var(--on-primary);
   border: none;
   border-radius: 8px;
   font-size: 0.95rem;

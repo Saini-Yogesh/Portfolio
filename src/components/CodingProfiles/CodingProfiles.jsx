@@ -1,5 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
+import { FaCode } from "react-icons/fa6";
 import "./CodingProfileCSS.css";
 
 const BASE = import.meta.env.BASE_URL + "images/codingProfileIcons/";
@@ -44,7 +45,7 @@ const CodingProfilesSection = () => {
           ease: "easeOut",
         }}
       >
-        <i className="fa-solid fa-code"></i> My Programming Profiles
+        <FaCode aria-hidden="true" /> My Programming Profiles
       </motion.h2>
 
       <motion.div

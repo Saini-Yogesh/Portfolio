@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from "react";
+import { FaArrowUp } from "react-icons/fa6";
 import "./ScrollToTopButtonCSS.css";
 
 const ScrollToTopButton = () => {
@@ -37,7 +38,7 @@ const ScrollToTopButton = () => {
     <>
       {isVisible && (
         <button type="button" onClick={scrollToTop} className="scroll-to-top-btn" aria-label="Scroll to top">
-          <i className="fa fa-arrow-up" aria-hidden="true"></i>
+          <FaArrowUp aria-hidden="true" />
         </button>
       )}
     </>

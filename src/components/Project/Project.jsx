@@ -1,4 +1,5 @@
 import React from "react";
+import { FaDiagramProject } from "react-icons/fa6";
 import "./ProjectCSS.css";
 import Projectitem from "./Projectitem";
 const SGT = import.meta.env.BASE_URL + "images/projectImages/SGT";
@@ -62,7 +63,7 @@ const Project = () => {
     <>
       <div id="Projects" className="projects-section">
         <h2>
-          <i className="fas fa-project-diagram"></i> Projects
+          <FaDiagramProject aria-hidden="true" /> Projects
         </h2>
         <div className="projects-container">
           {projectData.map((project, index) => (

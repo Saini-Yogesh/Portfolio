@@ -1,4 +1,5 @@
 import React from "react";
+import { FaRegUser } from "react-icons/fa6";
 import "./AboutMeCSS.css";
 import { motion } from "framer-motion";
 
@@ -16,7 +17,7 @@ const AboutMe = () => {
             transition={{ duration: 0.8, type: "spring" }}
           >
             <h2>
-              <i className="fa-regular fa-user"></i> About Me
+              <FaRegUser aria-hidden="true" /> About Me
             </h2>
             <p>
               Hi, I'm <b style={{ color: 'var(--primary)', fontSize: "1.2em" }}>Yogesh Saini</b> —
@@ -46,13 +47,13 @@ const AboutMe = () => {
             <motion.img
               src={profileImage + "-400.webp"}
               srcSet={profileImage + "-400.webp 400w, " + profileImage + "-800.webp 800w"}
-              sizes="(max-width: 480px) 85vw, 400px"
+              sizes="(max-width: 992px) 240px, 280px"
               alt="Yogesh Saini — Full Stack Web Developer, NIT Rourkela"
               draggable="false"
               loading="lazy"
               decoding="async"
-              width={400}
-              height={400}
+              width={280}
+              height={280}
               whileHover={{ scale: 1.03 }}
               transition={{ type: "spring", stiffness: 150 }}
             />

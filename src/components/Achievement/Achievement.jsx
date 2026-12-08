@@ -1,5 +1,6 @@
 import React from "react";
-import { motion } from "framer-motion"; // Import framer-motion for animations
+import { motion } from "framer-motion";
+import { FaAward, FaMedal } from "react-icons/fa6";
 import "./AchievementCSS.css";
 
 const achievementsData = [
@@ -10,6 +11,7 @@ const achievementsData = [
       </>
     ),
     link: "https://codeforces.com/profile/yogesh_1___",
+    linkLabel: "Codeforces profile ↗",
   },
   {
     text: (
@@ -18,6 +20,7 @@ const achievementsData = [
       </>
     ),
     link: "https://leetcode.com/u/yogesh_1___/",
+    linkLabel: "LeetCode profile ↗",
   },
   {
     text: (
@@ -26,6 +29,7 @@ const achievementsData = [
       </>
     ),
     link: "https://www.codechef.com/users/yogesh_1_saini",
+    linkLabel: "CodeChef profile ↗",
   },
   {
     text: (
@@ -34,6 +38,7 @@ const achievementsData = [
       </>
     ),
     link: "https://leetcode.com/contest/biweekly-contest-135/ranking/40/?region=global_v2",
+    linkLabel: "Biweekly 135 ranking ↗",
   },
   {
     text: (
@@ -42,6 +47,7 @@ const achievementsData = [
       </>
     ),
     link: "https://www.codechef.com/rankings/START185C?itemsPerPage=100&order=asc&page=1&search=yogesh_1_saini&sortBy=rank",
+    linkLabel: "Starters 185 ranking ↗",
   },
   {
     text: (
@@ -50,6 +56,7 @@ const achievementsData = [
       </>
     ),
     link: "https://codolio.com/profile/yogesh_1___",
+    linkLabel: "Codolio profile ↗",
   },
 ];
 
@@ -70,7 +77,7 @@ const Achievements = () => {
         whileInView={{ opacity: 1 }}
         transition={{ duration: 0.8, ease: "easeOut" }}
       >
-        <i className="fa-solid fa-medal section-icon"></i> Achievements
+        <FaMedal className="section-icon" aria-hidden="true" /> Achievements
       </motion.h2>
 
       <div className="achievements-container">
@@ -83,7 +90,7 @@ const Achievements = () => {
             whileInView="visible"
             viewport={{ amount: 0.2, once: true }}
           >
-            <i className="fa-solid fa-award achievement-icon"></i>
+            <FaAward className="achievement-icon" aria-hidden="true" />
             <p className="achievement-text">
               {achievement.text}{" "}
               <a
@@ -92,7 +99,7 @@ const Achievements = () => {
                 rel="noopener noreferrer"
                 className="achievement-link"
               >
-                [Link]
+                {achievement.linkLabel}
               </a>
             </p>
           </motion.div>

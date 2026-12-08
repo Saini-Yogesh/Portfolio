@@ -66,11 +66,12 @@ function Navbar() {
     <nav className="navbar" aria-label="Primary" ref={navRef}>
       <a className="logo" href={import.meta.env.BASE_URL}>
         <img
-          src={import.meta.env.BASE_URL + "images/logo.png"}
+          src={import.meta.env.BASE_URL + "images/logo.webp"}
           alt="Yogesh Saini Portfolio"
           className="logo-img"
-          width={48}
-          height={48}
+          width={42}
+          height={42}
+          decoding="async"
         />
       </a>
       <div className="navbar-right">

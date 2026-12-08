@@ -27,6 +27,7 @@ html {
 
   --primary: #c2410c; /* Burnt Terracotta */
   --primary-hover: #9a3412;
+  --on-primary: #ffffff;
   --primary-glow: rgba(194, 65, 12, 0.14);
 
   --accent: #2f6f5e; /* Architectural Pine */
@@ -70,6 +71,7 @@ body.dark {
 
   --primary: #e0633a; /* Warm Terracotta */
   --primary-hover: #eb7852;
+  --on-primary: #11100f;
   --primary-glow: rgba(224, 99, 58, 0.18);
 
   --accent: #52a38b; /* Muted Sage */

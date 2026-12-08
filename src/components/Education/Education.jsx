@@ -1,5 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
+import { FaUserGraduate } from "react-icons/fa6";
 import "./EducationCSS.css";
 
 const educationData = [
@@ -50,7 +51,7 @@ const Education = () => {
         whileInView={{ opacity: 1 }}
         transition={{ duration: 1, ease: "easeOut" }}
       >
-        <i className="fa-solid fa-user-graduate"></i> Education
+        <FaUserGraduate aria-hidden="true" /> Education
       </motion.h2>
 
       <div className="education-list">

@@ -1,6 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
-import "./SkillsCSS.css"; // Make sure CSS uses --skills-* variables
+import { FaGears } from "react-icons/fa6";
+import "./SkillsCSS.css";
 
 const skills = {
   Languages: [
@@ -119,7 +120,7 @@ export default function SkillGrid() {
         whileInView={{ opacity: 1 }}
         transition={{ duration: 1, ease: "easeOut" }}
       >
-        <i className="fa fa-cogs" aria-hidden="true"></i> Skills
+        <FaGears aria-hidden="true" /> Skills
       </motion.h2>
 
       <div className="skills-list">
@@ -138,10 +139,7 @@ export default function SkillGrid() {
                   className="skill-item group"
                 >
                   <div className="skill-card">
-                    <div className="corner-br-h"></div>
-                    <div className="corner-br-v"></div>
-
-                    <motion.div
+                    <div
                       className="skill-icon"
                       style={{
                         backgroundColor: skill.color,
@@ -149,16 +147,8 @@ export default function SkillGrid() {
                       }}
                     >
                       {skill.icon}
-                    </motion.div>
-                    <div className="skill-name">{skill.name}</div>
-
-                    {/* Animated top-left & bottom-right corners */}
-                    <div className="corner-decor">
-                      <div className="corner top-left-h" />
-                      <div className="corner top-left-v" />
-                      <div className="corner bottom-right-h" />
-                      <div className="corner bottom-right-v" />
                     </div>
+                    <div className="skill-name">{skill.name}</div>
                   </div>
                 </motion.div>
               ))}

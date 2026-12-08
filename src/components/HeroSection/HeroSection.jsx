@@ -12,11 +12,31 @@ function HeroSection() {
   useEffect(() => {
     if (reducedMotion || showGlobe || !("IntersectionObserver" in window)) return;
 
+    let idleId = null;
+    let timeoutId = null;
+
+    const scheduleGlobe = () => {
+      if ("requestIdleCallback" in window) {
+        idleId = window.requestIdleCallback(() => setShowGlobe(true), { timeout: 1500 });
+      } else {
+        timeoutId = window.setTimeout(() => setShowGlobe(true), 300);
+      }
+    };
+
     const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) setShowGlobe(true);
+      if (entry.isIntersecting) {
+        observer.disconnect();
+        scheduleGlobe();
+      }
     });
     observer.observe(globeRef.current);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      if (idleId !== null && "cancelIdleCallback" in window) {
+        window.cancelIdleCallback(idleId);
+      }
+      if (timeoutId !== null) window.clearTimeout(timeoutId);
+    };
   }, [reducedMotion, showGlobe]);
 
   const skills = (
