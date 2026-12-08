@@ -4,7 +4,8 @@ A clean, beautiful, and responsive portfolio template for software developers, s
 
 Check out the live website: [Yogesh Saini's Portfolio](https://saini-yogesh.github.io/Portfolio/)
 
-![image](https://github.com/user-attachments/assets/48234108-f114-4ded-8c4d-9e1eac9b8a9e)
+<img width="1920" height="911" alt="image" src="https://github.com/user-attachments/assets/ef58af1b-9c5a-406d-87b1-8381e0c2230f" />
+
 
 ---
 
