@@ -16,14 +16,14 @@ Personal portfolio showcasing my work as a **Full-Stack Developer & Data Enginee
 - **Interactive 3D Tech Globe** — Lightweight HTML5 2D Canvas Fibonacci sphere (`~1.9 KiB` gzip) with pointer drag rotation, theme-aware connecting lines, and automatic pausing when off-screen or hidden.
 - **Zero-Latency Scroll Reveals** — Single shared `IntersectionObserver` driving GPU-composited `transform`/`opacity` transitions with full `prefers-reduced-motion` support.
 - **Performance & Accessibility First** — Non-render-blocking typography with metric-adjusted fallbacks, responsive WebP images, tree-shaken inline SVG icons (`react-icons`), semantic landmarks, keyboard navigation, and skip links.
-- **Automated CI/CD & Budgets** — GitHub Actions runs tests, production builds, asset-link validation, and strict JS/CSS/image size budgets before publishing to GitHub Pages.
+- **Simple CI/CD** — GitHub Actions runs tests and builds on pushes to `main` before publishing to GitHub Pages.
 
 ## Tech Stack
 
 - **Frontend:** React 18, Vite 7, CSS Custom Properties, HTML5 2D Canvas
 - **Icons & Contact:** `react-icons`, `@emailjs/browser`
 - **Testing:** Vitest, React Testing Library, `jsdom`
-- **CI/CD & Hosting:** GitHub Actions, GitHub Pages, Dependabot
+- **CI/CD & Hosting:** GitHub Actions, GitHub Pages
 
 ## Local Development
 
@@ -51,8 +51,7 @@ npm run dev
 ```text
 .
 ├── .github/
-│   ├── workflows/pages.yml   # Test, build, verify, and deploy to GitHub Pages
-│   └── dependabot.yml        # Weekly npm & GitHub Actions update PRs
+│   └── workflows/pages.yml   # Test, build, and deploy to GitHub Pages
 ├── public/                   # Static assets, WebP/favicon images, manifest, SEO files
 ├── scripts/
 │   └── verify-dist.mjs       # Post-build link checker & gzip/image budget guard
@@ -67,10 +66,7 @@ npm run dev
 
 ## Deployment (GitHub Pages)
 
-In repository **Settings → Pages**, set **Source** to **GitHub Actions**:
-
-- **Pull requests** run dependency install, security audit, unit tests, production build, and `npm run verify`.
-- **Pushes to `main`** (excluding `README.md`-only edits) run the full verification pipeline, publish a bundle-size summary to the workflow run, and deploy `dist/` to GitHub Pages.
+In repository **Settings → Pages**, set **Source** to **GitHub Actions**. Pushes to `main` (excluding `README.md`-only edits) run `npm ci`, `npm test`, and `npm run build`, then publish `dist/` to GitHub Pages.
 
 ## Connect
 
