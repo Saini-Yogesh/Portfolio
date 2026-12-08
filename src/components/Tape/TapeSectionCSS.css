@@ -5,10 +5,11 @@
 }
 
 .tape-gradient {
-  background: var(--gradient-primary);
-  transform: rotate(-2.5deg);
+  background: var(--tape-bg);
+  border-top: 1px solid var(--tape-border);
+  border-bottom: 1px solid var(--tape-border);
+  transform: rotate(-1.5deg);
   margin: 0 -10px;
-  box-shadow: 0 10px 30px var(--primary-glow);
 }
 
 .tape-container {
@@ -44,19 +45,20 @@
 }
 
 .tape-item span {
-  color: white;
+  color: var(--tape-text);
   text-transform: uppercase;
-  font-weight: 800;
-  font-size: 0.9rem;
-  letter-spacing: 0.05em;
-  font-family: "Space Grotesk", sans-serif;
+  font-weight: 500;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  font-family: var(--font-mono);
 }
 
 .star-icon {
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 1rem;
+  height: 1rem;
   transform: rotate(-10deg);
-  fill: rgba(255, 255, 255, 0.8);
+  color: var(--tape-star);
+  fill: var(--tape-star);
 }
 
 @keyframes moveLeft {

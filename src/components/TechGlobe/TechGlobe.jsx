@@ -1,6 +1,12 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useContext, useEffect, useRef, useState } from "react";
 import * as THREE from "three";
+import { ThemeContext } from "../../ThemeContext";
 import "./TechGlobeCSS.css";
+
+const getGlobeColors = (theme) =>
+  theme === "light"
+    ? { line: 0x9c8f80, lineOpacity: 0.3, glow: 0xc2410c, glowOpacity: 0.03 }
+    : { line: 0xe0633a, lineOpacity: 0.22, glow: 0xe0633a, glowOpacity: 0.035 };
 
 const iconTextures = [
   "/images/techGlobeIcons/c-original.svg",
@@ -50,9 +56,26 @@ const disposeObject = (object) => {
 };
 
 const SkillTagCloud = ({ fallback }) => {
+  const { theme } = useContext(ThemeContext) || { theme: "dark" };
   const [unavailable, setUnavailable] = useState(false);
   const containerRef = useRef(null);
   const sectionRef = useRef(null);
+  const themeRef = useRef(theme);
+  const lineMaterialRef = useRef(null);
+  const glowMaterialRef = useRef(null);
+
+  useEffect(() => {
+    themeRef.current = theme;
+    const colors = getGlobeColors(theme);
+    if (lineMaterialRef.current) {
+      lineMaterialRef.current.color.setHex(colors.line);
+      lineMaterialRef.current.opacity = colors.lineOpacity;
+    }
+    if (glowMaterialRef.current) {
+      glowMaterialRef.current.color.setHex(colors.glow);
+      glowMaterialRef.current.opacity = colors.glowOpacity;
+    }
+  }, [theme]);
 
   useEffect(() => {
     const canvas = containerRef.current;
@@ -120,11 +143,13 @@ const SkillTagCloud = ({ fallback }) => {
     const connectIconsWithLines = () => {
       if (isMobile || sprites.length < 2) return;
 
+      const colors = getGlobeColors(themeRef.current);
       const lineMaterial = new THREE.LineBasicMaterial({
-        color: 0x00ffff,
+        color: colors.line,
         transparent: true,
-        opacity: 0.3,
+        opacity: colors.lineOpacity,
       });
+      lineMaterialRef.current = lineMaterial;
 
       for (let i = 0; i < sprites.length; i++) {
         for (let j = i + 1; j < sprites.length; j++) {
@@ -205,13 +230,15 @@ const SkillTagCloud = ({ fallback }) => {
     scene.add(group);
     camera.position.z = 50;
 
+    const colors = getGlobeColors(themeRef.current);
     const glowGeometry = new THREE.SphereGeometry(radius + 3.5, 16, 16);
     const glowMaterial = new THREE.MeshBasicMaterial({
-      color: 0x00ffff,
+      color: colors.glow,
       transparent: true,
-      opacity: 0.05,
+      opacity: colors.glowOpacity,
       side: THREE.BackSide,
     });
+    glowMaterialRef.current = glowMaterial;
     scene.add(new THREE.Mesh(glowGeometry, glowMaterial));
 
     let isDragging = false;
@@ -295,6 +322,8 @@ const SkillTagCloud = ({ fallback }) => {
         image.onload = null;
         image.onerror = null;
       }
+      lineMaterialRef.current = null;
+      glowMaterialRef.current = null;
       disposeObject(scene);
       renderer.dispose();
 

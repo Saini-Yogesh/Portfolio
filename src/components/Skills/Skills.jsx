@@ -7,6 +7,7 @@ const skills = {
     { name: "C++", icon: "C++", color: "#004482", textColor: "#fff" },
     { name: "Python", icon: "Py", color: "#3776AB", textColor: "#fff" },
     { name: "JavaScript", icon: "JS", color: "#f7df1e", textColor: "#000" },
+    { name: "TypeScript", icon: "TS", color: "#3178C6", textColor: "#fff" },
     { name: "SQL", icon: "SQL", color: "#00758F", textColor: "#fff" },
     { name: "HTML", icon: "HTML", color: "#e34f26", textColor: "#fff" },
     { name: "CSS", icon: "CSS", color: "#1572b6", textColor: "#fff" },
@@ -20,6 +21,7 @@ const skills = {
   Backend: [
     { name: "Node.js", icon: "Node", color: "#3c873a", textColor: "#fff" },
     { name: "Express.js", icon: "Ex", color: "#444", textColor: "#fff" },
+    { name: "FastAPI", icon: "FA", color: "#009688", textColor: "#fff" },
     { name: "Mongoose", icon: "MG", color: "#800000", textColor: "#fff" },
   ],
   "Data Engineering": [
@@ -29,6 +31,12 @@ const skills = {
     { name: "ETL Pipelines", icon: "⚙️", color: "#2980b9", textColor: "#fff" },
     { name: "Delta Lake", icon: "🌊", color: "#008080", textColor: "#fff" },
     {
+      name: "Knowledge Graphs",
+      icon: "KG",
+      color: "#0B6E4F",
+      textColor: "#fff",
+    },
+    {
       name: "Data Quality Monitoring",
       icon: "📊",
       color: "#27ae60",
@@ -37,28 +45,36 @@ const skills = {
   ],
   "Cloud & Platforms": [
     { name: "AWS S3", icon: "S3", color: "#FF9900", textColor: "#000" },
+    { name: "AWS EC2", icon: "EC2", color: "#EC7211", textColor: "#fff" },
     {
       name: "Amazon WorkSpaces",
       icon: "AWS",
       color: "#232F3E",
       textColor: "#fff",
     },
+    { name: "Google Colab", icon: "CO", color: "#F9AB00", textColor: "#000" },
     { name: "Vercel", icon: "▲", color: "#000000", textColor: "#fff" },
     { name: "Netlify", icon: "◈", color: "#00C7B7", textColor: "#fff" },
   ],
   Databases: [
+    { name: "PostgreSQL", icon: "PG", color: "#336791", textColor: "#fff" },
     { name: "MongoDB", icon: "🍃", color: "#13aa52", textColor: "#fff" },
     { name: "MySQL", icon: "🐬", color: "#4479A1", textColor: "#fff" },
+    { name: "Neo4j", icon: "Neo4j", color: "#018BFF", textColor: "#fff" },
+    { name: "Vector DB", icon: "Vec", color: "#1E3A5F", textColor: "#fff" },
   ],
   "Developer Tools": [
     { name: "Git", icon: "Git", color: "#f34f29", textColor: "#fff" },
     { name: "GitHub", icon: "GH", color: "#171515", textColor: "#fff" },
+    { name: "GitLab", icon: "GL", color: "#FC6D26", textColor: "#fff" },
     { name: "VS Code", icon: "VS", color: "#007acc", textColor: "#fff" },
     { name: "Postman", icon: "📬", color: "#ff6c37", textColor: "#fff" },
     { name: "Thunder Client", icon: "⚡", color: "#7f8c8d", textColor: "#fff" },
   ],
   "APIs & Technologies": [
     { name: "Gemini API", icon: "♊", color: "#1a73e8", textColor: "#fff" },
+    { name: "ChatGPT", icon: "GPT", color: "#10A37F", textColor: "#fff" },
+    { name: "Groq", icon: "Groq", color: "#F55036", textColor: "#fff" },
     { name: "Twilio", icon: "📡", color: "#F22F46", textColor: "#fff" },
     { name: "WebSockets", icon: "🔌", color: "#2C3E50", textColor: "#fff" },
     { name: "Webhooks", icon: "🔄", color: "#8E44AD", textColor: "#fff" },

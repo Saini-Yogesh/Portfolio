@@ -19,21 +19,21 @@
 }
 
 .brand-logo {
-  font-size: 1.75rem;
+  font-family: var(--font-display);
+  font-size: 1.65rem;
   font-weight: 800;
-  letter-spacing: -0.02em;
-  background: var(--gradient-text);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
 }
 
 .brand-subtitle {
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   color: var(--text-muted);
-  margin-top: 0.25rem;
+  margin-top: 0.3rem;
 }
 
 .footer-icons {
@@ -75,39 +75,39 @@
   color: white;
   background-color: #0a66c2;
   border-color: #0a66c2;
-  box-shadow: 0 0 15px rgba(10, 102, 194, 0.4);
-  transform: translateY(-3px);
+  box-shadow: var(--card-hover-shadow);
+  transform: translateY(-2px);
 }
 
 .icon-links a:nth-child(2):hover .footer-icon {
   color: white;
   background-color: #171515;
   border-color: #171515;
-  box-shadow: 0 0 15px rgba(23, 21, 21, 0.4);
-  transform: translateY(-3px);
+  box-shadow: var(--card-hover-shadow);
+  transform: translateY(-2px);
 }
 
 body.dark .icon-links a:nth-child(2):hover .footer-icon {
   color: #171515;
-  background-color: white;
-  border-color: white;
-  box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+  background-color: #f5f2ec;
+  border-color: #f5f2ec;
+  box-shadow: var(--card-hover-shadow);
 }
 
 .icon-links a:nth-child(3):hover .footer-icon {
   color: white;
   background-color: #ea4335;
   border-color: #ea4335;
-  box-shadow: 0 0 15px rgba(234, 67, 53, 0.4);
-  transform: translateY(-3px);
+  box-shadow: var(--card-hover-shadow);
+  transform: translateY(-2px);
 }
 
 .icon-links a:nth-child(4):hover .footer-icon {
   color: white;
   background-color: var(--primary);
   border-color: var(--primary);
-  box-shadow: 0 0 15px var(--primary-glow);
-  transform: translateY(-3px);
+  box-shadow: var(--card-hover-shadow);
+  transform: translateY(-2px);
 }
 
 .footer-border {

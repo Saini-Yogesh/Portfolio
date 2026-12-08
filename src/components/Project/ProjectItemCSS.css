@@ -15,9 +15,9 @@
 }
 
 .project-card:hover {
-  border-color: var(--primary);
+  border-color: var(--card-border-hover);
   box-shadow: var(--card-hover-shadow);
-  transform: translateY(-4px);
+  transform: translateY(-3px);
 }
 
 .project-card.reverse .project-content {
@@ -41,10 +41,11 @@
 }
 
 .project-subtitle {
-  font-size: 0.9rem;
-  font-weight: 700;
+  font-family: var(--font-mono);
+  font-size: 0.825rem;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   color: var(--primary);
   margin-bottom: 0.5rem;
   text-align: left;
@@ -76,12 +77,13 @@
 
 .tech-tag {
   display: inline-block;
+  font-family: var(--font-mono);
   background-color: var(--bg-secondary);
   color: var(--text-secondary);
-  padding: 5px 12px;
+  padding: 4px 10px;
   border-radius: 6px;
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-size: 0.8rem;
+  font-weight: 500;
   border: 1px solid var(--card-border);
   transition: all 0.2s ease;
 }
@@ -110,25 +112,25 @@
   border: none !important;
 }
 
-.project-details .btn:first-of-type {
-  background: var(--gradient-primary) !important;
-  color: white !important;
-  box-shadow: 0 4px 12px var(--primary-glow);
+.project-details .btn-primary {
+  background: var(--primary) !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(24, 22, 20, 0.14);
 }
 
-.project-details .btn:first-of-type:hover {
-  background: var(--gradient-hover) !important;
+.project-details .btn-primary:hover {
+  background: var(--primary-hover) !important;
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px var(--primary-glow);
+  box-shadow: 0 8px 18px rgba(24, 22, 20, 0.18);
 }
 
-.project-details .btn:last-of-type {
+.project-details .btn-secondary {
   background-color: transparent !important;
   color: var(--text-primary) !important;
-  border: 1px solid var(--text-muted) !important;
+  border: 1px solid var(--card-border-hover) !important;
 }
 
-.project-details .btn:last-of-type:hover {
+.project-details .btn-secondary:hover {
   border-color: var(--text-primary) !important;
   background-color: var(--bg-secondary) !important;
   transform: translateY(-2px);

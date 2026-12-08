@@ -20,9 +20,9 @@
 }
 
 .scroll-to-top-btn:hover {
-  background: var(--gradient-primary);
-  color: white;
-  border-color: transparent;
-  transform: translateY(-4px) scale(1.05);
-  box-shadow: 0 10px 20px var(--primary-glow);
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+  transform: translateY(-3px);
+  box-shadow: var(--card-hover-shadow);
 }

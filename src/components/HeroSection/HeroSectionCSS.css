@@ -31,93 +31,85 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
-  background-color: rgba(16, 185, 129, 0.08);
-  border: 1px solid rgba(16, 185, 129, 0.2) !important;
-  padding: 0.5rem 1.25rem !important;
+  gap: 0.65rem;
+  background-color: var(--accent-glow);
+  border: 1px solid rgba(47, 111, 94, 0.24) !important;
+  padding: 0.45rem 1rem !important;
   border-radius: 999px !important;
-  font-weight: 600;
-  font-size: 0.875rem !important;
-  color: #10b981 !important;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.8rem !important;
+  letter-spacing: 0.01em;
+  color: var(--accent) !important;
   margin: 0 0 1.5rem 0;
   width: fit-content;
   text-align: center;
-  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.05);
-  line-height: 1; /* Fix vertical alignment of text and dot */
+  line-height: 1;
 }
 
 body.dark .availability-badge {
-  background-color: rgba(52, 211, 153, 0.08);
-  border-color: rgba(52, 211, 153, 0.2) !important;
-  color: #34d399 !important;
-  box-shadow: 0 4px 20px rgba(52, 211, 153, 0.06);
+  background-color: var(--accent-glow);
+  border-color: rgba(82, 163, 139, 0.28) !important;
+  color: var(--accent) !important;
 }
 
 .ping-dot {
-  width: 8px;
-  height: 8px;
-  background-color: #10b981;
+  width: 7px;
+  height: 7px;
+  background-color: var(--accent);
   border-radius: 50%;
   position: relative;
-}
-
-body.dark .ping-dot {
-  background-color: #34d399;
 }
 
 .ping-dot::before {
   content: "";
   position: absolute;
-  top: -6px;
-  left: -6px;
-  width: 20px;
-  height: 20px;
+  top: -5px;
+  left: -5px;
+  width: 17px;
+  height: 17px;
   border-radius: 50%;
-  background: rgba(16, 185, 129, 0.4);
-  animation: ping 2s infinite ease-in-out;
-}
-
-body.dark .ping-dot::before {
-  background: rgba(52, 211, 153, 0.4);
+  background: var(--accent-glow);
+  animation: ping 2.4s infinite ease-in-out;
 }
 
 @keyframes ping {
   0% {
-    transform: scale(0.6);
-    opacity: 1;
+    transform: scale(0.7);
+    opacity: 0.9;
   }
   75% {
     transform: scale(1.6);
     opacity: 0;
   }
   100% {
-    transform: scale(1.8);
+    transform: scale(1.7);
     opacity: 0;
   }
 }
 
 /* Heading Typography */
 .hero-content .hero-name {
-  font-size: 3.5rem;
+  font-family: var(--font-display);
+  font-size: 2.75rem;
   line-height: 1.15;
-  font-weight: 800;
-  margin-bottom: 0.75rem;
-  background: var(--gradient-text);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-bottom: 0.4rem;
+  color: var(--primary);
 }
 
 .hero-content h1 {
   font-size: 3.5rem;
-  line-height: 1.15;
+  line-height: 1.1;
   font-weight: 800;
   color: var(--text-primary);
   margin-bottom: 1.5rem;
 }
 
 .hero-content p:not(.hero-name) {
-  font-size: 1.15rem;
-  line-height: 1.6;
+  font-size: 1.1rem;
+  line-height: 1.65;
   color: var(--text-secondary);
   margin-bottom: 2.5rem;
   max-width: 520px;
@@ -127,7 +119,7 @@ body.dark .ping-dot::before {
 .hero-buttons {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1rem;
 }
 
 .join-button,
@@ -136,28 +128,28 @@ body.dark .ping-dot::before {
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
-  padding: 0.8rem 2.25rem !important;
+  padding: 0.8rem 2rem !important;
   border-radius: 8px !important;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
   display: inline-block;
 }
 
 .join-button {
-  background: var(--gradient-primary) !important;
-  color: white !important;
-  box-shadow: 0 4px 15px var(--primary-glow);
+  background: var(--primary) !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(24, 22, 20, 0.14);
 }
 
 .join-button:hover {
-  background: var(--gradient-hover) !important;
+  background: var(--primary-hover) !important;
   transform: translateY(-2px);
-  box-shadow: 0 10px 25px var(--primary-glow);
+  box-shadow: 0 8px 18px rgba(24, 22, 20, 0.18);
 }
 
 .contact-link {
-  background-color: transparent !important;
+  background-color: var(--card-bg) !important;
   color: var(--text-primary) !important;
-  border: 1px solid var(--text-muted) !important;
+  border: 1px solid var(--card-border-hover) !important;
 }
 
 .contact-link:hover {
@@ -221,10 +213,13 @@ body.dark .ping-dot::before {
 }
 
 .hero-skills li {
-  padding: 0.5rem 0.85rem;
+  padding: 0.45rem 0.85rem;
   border: 1px solid var(--card-border);
-  border-radius: 999px;
+  border-radius: 6px;
   background: var(--card-bg);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
 }
 
 @media (max-width: 480px) {

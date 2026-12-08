@@ -48,7 +48,7 @@ const Projectitem = (props) => {
               href={sourceCodeLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn shine-button"
+              className="btn btn-primary shine-button"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
@@ -59,7 +59,7 @@ const Projectitem = (props) => {
                 href={deployedLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn shine-button"
+                className="btn btn-secondary shine-button"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >

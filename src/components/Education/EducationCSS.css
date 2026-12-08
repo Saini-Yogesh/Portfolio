@@ -45,15 +45,15 @@
   position: absolute;
   top: 0;
   left: 0;
-  width: 4px;
+  width: 3px;
   height: 100%;
-  background: var(--gradient-primary);
+  background: var(--primary);
 }
 
 .education-item:hover {
-  border-color: var(--primary);
+  border-color: var(--card-border-hover);
   box-shadow: var(--card-hover-shadow);
-  border-radius: 0px;
+  transform: translateY(-2px);
 }
 
 .education-row {
@@ -89,8 +89,9 @@
 }
 
 .year {
-  font-size: 0.875rem;
-  font-weight: 700;
+  font-family: var(--font-mono);
+  font-size: 0.825rem;
+  font-weight: 600;
   color: var(--primary);
   text-align: right;
 }

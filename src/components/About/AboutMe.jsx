@@ -22,9 +22,11 @@ const AboutMe = () => {
               Hi, I'm <b style={{ color: 'var(--primary)', fontSize: "1.2em" }}>Yogesh Saini</b> —
               a <b>Mechanical Engineering</b> graduate from{" "}
               <b>NIT Rourkela</b> who discovered a deep passion for building
-              software. Currently a <b>Data Engineering Intern at Vivriti Capital</b> and
-              a <b>Freelance Full-Stack Developer</b>, I specialize in the MERN
-              stack, PySpark, and crafting clean, responsive web applications.
+              software. Currently a <b>Full-Stack Developer at Ciper Analytics Pvt. Ltd</b>{" "}
+              (previously a <b>Data Engineering Intern at Vivriti Capital</b>) and
+              a <b>Freelance Full-Stack Developer</b>, I build end-to-end web
+              applications, scalable Node.js &amp; FastAPI backends, knowledge graphs,
+              and data pipelines using React, TypeScript, PostgreSQL, Neo4j, and PySpark.
               With <b>2,000+ DSA problems</b> solved across competitive programming
               platforms, I bring strong problem-solving skills to every project I build.
             </p>

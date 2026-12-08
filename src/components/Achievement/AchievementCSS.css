@@ -47,16 +47,15 @@
   position: absolute;
   top: 0;
   left: 0;
-  width: 4px;
+  width: 3px;
   height: 100%;
-  background: var(--gradient-primary);
+  background: var(--primary);
 }
 
 .achievement-item:hover {
-  border-color: var(--primary);
+  border-color: var(--card-border-hover);
   box-shadow: var(--card-hover-shadow);
-  transform: translateY(-4px);
-  border-radius: 0px;
+  transform: translateY(-2px);
 }
 
 .achievement-icon {
