@@ -16,7 +16,7 @@
   box-shadow: var(--card-hover-shadow);
 }
 
-.contact-form h1 {
+.contact-form h2 {
   text-align: center;
   font-size: 2.25rem;
   font-weight: 800;
@@ -28,7 +28,7 @@
   gap: 0.75rem;
 }
 
-.contact-form h1 i {
+.contact-form h2 i {
   color: var(--primary);
 }
 
@@ -186,7 +186,7 @@ button:disabled {
     padding: 2rem;
   }
 
-  .contact-form h1 {
+  .contact-form h2 {
     font-size: 1.75rem;
     margin-bottom: 2rem;
   }

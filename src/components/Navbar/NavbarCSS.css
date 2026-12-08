@@ -86,11 +86,7 @@
   background: var(--gradient-primary);
 }
 
-.navbar-right-icons {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
+
 
 .theme-toggle {
   cursor: pointer;
@@ -144,6 +140,7 @@
     gap: 1.5rem;
     transform: translateY(-150%);
     opacity: 0;
+    visibility: hidden;
     pointer-events: none;
     transition:
       transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
@@ -154,6 +151,7 @@
   .navbar-center.active {
     transform: translateY(0);
     opacity: 1;
+    visibility: visible;
     pointer-events: auto;
   }
 

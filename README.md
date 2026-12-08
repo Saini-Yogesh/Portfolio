@@ -21,19 +21,15 @@ Check out the live website: [Yogesh Saini's Portfolio](https://saini-yogesh.gith
 
 Clone the repository and modify it according to your requirement.
 
-I highly recommend using **GitHub Pages** to deploy the website — the EASIEST WAY.
+Use Node.js 22.13 or newer on the Node.js 22 LTS line, or Node.js 24 LTS.
 
-To deploy:
+```sh
+npm ci
+npm run dev
+```
 
-1. Create a GitHub repository named **saini-yogesh.github.io** (do not use any other name).
+Run `npm test` to check the app. Use `npm run build` to generate the site in `dist`, then `npm run preview` to check it under `/Portfolio/` locally.
 
-2. Push the code to the `master` branch:
+## GitHub Pages
 
-   ```bash
-   git clone https://github.com/saini-yogesh/Portfolio.git
-   cd Portfolio
-   git remote rename origin old-origin
-   git remote add origin https://github.com/saini-yogesh/saini-yogesh.github.io.git
-   git branch -M master
-   git push -u origin master
-
+In the Portfolio repository, open **Settings → Pages** and select **GitHub Actions** as the source. Pull requests run install, tests, and build. Pushes to `main` publish `dist` after those checks pass.
