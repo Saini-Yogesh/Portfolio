@@ -1,5 +1,4 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import { useReducedMotion } from "framer-motion";
 import "./HeroSectionCSS.css";
 
 const TechGlobe = lazy(() => import("../TechGlobe/TechGlobe"));
@@ -7,7 +6,11 @@ const TechGlobe = lazy(() => import("../TechGlobe/TechGlobe"));
 function HeroSection() {
   const globeRef = useRef(null);
   const [showGlobe, setShowGlobe] = useState(false);
-  const reducedMotion = useReducedMotion();
+  const [reducedMotion] = useState(() =>
+    typeof window !== "undefined" &&
+    "matchMedia" in window &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
 
   useEffect(() => {
     if (reducedMotion || showGlobe || !("IntersectionObserver" in window)) return;

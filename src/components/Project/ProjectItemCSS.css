@@ -112,6 +112,10 @@
   border: none !important;
 }
 
+.project-details .btn:active {
+  transform: scale(0.97);
+}
+
 .project-details .btn-primary {
   background: var(--primary) !important;
   color: var(--on-primary) !important;

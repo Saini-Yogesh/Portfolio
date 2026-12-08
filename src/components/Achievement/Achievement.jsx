@@ -1,5 +1,4 @@
 import React from "react";
-import { motion } from "framer-motion";
 import { FaAward, FaMedal } from "react-icons/fa6";
 import "./AchievementCSS.css";
 
@@ -60,35 +59,20 @@ const achievementsData = [
   },
 ];
 
-const itemVariants = {
-  hidden: { y: 20, opacity: 0 },
-  visible: {
-    y: 0,
-    opacity: 1,
-    transition: { type: "spring", stiffness: 100 },
-  },
-};
-
 const Achievements = () => {
   return (
     <div id="Achievement" className="achievements-section">
-      <motion.h2
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
-      >
+      <h2 data-reveal="fade">
         <FaMedal className="section-icon" aria-hidden="true" /> Achievements
-      </motion.h2>
+      </h2>
 
       <div className="achievements-container">
         {achievementsData.map((achievement, index) => (
-          <motion.div
+          <div
             key={index}
             className="achievement-item"
-            variants={itemVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ amount: 0.2, once: true }}
+            data-reveal="pop"
+            style={{ "--reveal-delay": `${index * 65}ms` }}
           >
             <FaAward className="achievement-icon" aria-hidden="true" />
             <p className="achievement-text">
@@ -102,7 +86,7 @@ const Achievements = () => {
                 {achievement.linkLabel}
               </a>
             </p>
-          </motion.div>
+          </div>
         ))}
       </div>
     </div>

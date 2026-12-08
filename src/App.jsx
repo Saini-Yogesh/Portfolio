@@ -1,5 +1,4 @@
 import { useEffect } from "react";
-import { MotionConfig } from "framer-motion";
 import HeroSection from "./components/HeroSection/HeroSection";
 import Navbar from "./components/Navbar/Navbar";
 import BackgroundParticles from "./components/BackgroundEffect/BackgroundParticles";
@@ -21,8 +20,47 @@ function App() {
     if (id) document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
   }, []);
 
+  useEffect(() => {
+    if (
+      typeof window === "undefined" ||
+      !("IntersectionObserver" in window) ||
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
+    const targets = document.querySelectorAll("[data-reveal]");
+    if (!targets.length) return;
+
+    document.documentElement.classList.add("reveal-ready");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const el = entry.target;
+          el.classList.add("is-visible");
+          el.addEventListener(
+            "transitionend",
+            () => el.style.setProperty("--reveal-delay", "0ms"),
+            { once: true },
+          );
+          observer.unobserve(el);
+        }
+      },
+      { rootMargin: "0px 0px -6% 0px", threshold: 0.08 },
+    );
+
+    targets.forEach((el) => observer.observe(el));
+
+    return () => {
+      observer.disconnect();
+      document.documentElement.classList.remove("reveal-ready");
+    };
+  }, []);
+
   return (
-    <MotionConfig reducedMotion="user">
+    <>
       <BackgroundParticles />
       <a className="skip-link" href="#main-content">Skip to content</a>
       <Navbar />
@@ -42,7 +80,7 @@ function App() {
       </main>
       <Contact />
       <ScrollToTopButton />
-    </MotionConfig>
+    </>
   );
 }
 

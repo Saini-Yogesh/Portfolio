@@ -1,5 +1,4 @@
 import React from "react";
-import { motion } from "framer-motion";
 import { FaGears } from "react-icons/fa6";
 import "./SkillsCSS.css";
 
@@ -99,44 +98,24 @@ const skills = {
   ],
 };
 
-const itemVariants = {
-  hidden: { y: 20, opacity: 0 },
-  visible: {
-    y: 0,
-    opacity: 1,
-    transition: { type: "spring", stiffness: 100 },
-  },
-  hover: {
-    y: -6,
-    transition: { type: "spring", stiffness: 400, damping: 15 },
-  },
-};
-
 export default function SkillGrid() {
   return (
     <div id="Skills" className="skills-section">
-      <motion.h2
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 1, ease: "easeOut" }}
-      >
+      <h2 data-reveal="fade">
         <FaGears aria-hidden="true" /> Skills
-      </motion.h2>
+      </h2>
 
       <div className="skills-list">
-        {Object.entries(skills).map(([category, skillItems], i) => (
+        {Object.entries(skills).map(([category, skillItems]) => (
           <div className="skill-category" key={category}>
             <h3 className="category-title">{category}</h3>
             <div className="skill-grid">
               {skillItems.map((skill, index) => (
-                <motion.div
+                <div
                   key={skill.name}
-                  variants={itemVariants}
-                  initial="hidden"
-                  whileInView="visible"
-                  whileHover="hover"
-                  viewport={{ amount: 0.2, once: true }}
                   className="skill-item group"
+                  data-reveal="pop"
+                  style={{ "--reveal-delay": `${Math.min(index, 6) * 40}ms` }}
                 >
                   <div className="skill-card">
                     <div
@@ -150,7 +129,7 @@ export default function SkillGrid() {
                     </div>
                     <div className="skill-name">{skill.name}</div>
                   </div>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>

@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { FaBusinessTime } from "react-icons/fa6";
 import "./ExperienceCSS.css";
-import { motion } from "framer-motion";
 
 const calculateDuration = (durationStr) => {
   const monthMap = {
@@ -150,40 +149,16 @@ const Experience = () => {
 
   return (
     <section id="Experience" className="experience-section">
-      <motion.h2
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
-      >
+      <h2 data-reveal="fade">
         <FaBusinessTime aria-hidden="true" /> Experience
-      </motion.h2>
-      <motion.div
-        className="experience-timeline"
-        initial="hidden"
-        whileInView="show"
-        variants={{
-          hidden: {},
-          show: {
-            transition: {
-              staggerChildren: 0.2, // Add staggered animation for items
-            },
-          },
-        }}
-      >
+      </h2>
+      <div className="experience-timeline">
         {experiences.map((experience, index) => (
-          <motion.div
+          <div
             key={index}
             className="timeline-item-wrapper"
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{
-              duration: 0.6,
-              type: "spring",
-              stiffness: 100,
-              damping: 25,
-              delay: 0.15 * index,
-            }}
+            data-reveal="left"
+            style={{ "--reveal-delay": `${index * 85}ms` }}
           >
             <div className="timeline-dot" />
             <div className="timeline-connector" />
@@ -204,18 +179,19 @@ const Experience = () => {
                     <li key={idx}>{bullet}</li>
                   ))}
                 </ul>
-                <span
+                <button
+                  type="button"
                   className="toggle-button"
+                  aria-expanded={Boolean(expanded[index])}
                   onClick={() => toggleExpanded(index)}
-                  style={{ display: "inline-block", marginTop: "0.5rem" }}
                 >
                   {expanded[index] ? "See Less" : "See More"}
-                </span>
+                </button>
               </div>
             </div>
-          </motion.div>
+          </div>
         ))}
-      </motion.div>
+      </div>
     </section>
   );
 };

@@ -62,7 +62,7 @@ const Project = () => {
   return (
     <>
       <div id="Projects" className="projects-section">
-        <h2>
+        <h2 data-reveal="fade">
           <FaDiagramProject aria-hidden="true" /> Projects
         </h2>
         <div className="projects-container">

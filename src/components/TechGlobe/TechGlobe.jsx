@@ -1,12 +1,6 @@
 import React, { useContext, useEffect, useRef, useState } from "react";
-import * as THREE from "three";
 import { ThemeContext } from "../../ThemeContext";
 import "./TechGlobeCSS.css";
-
-const getGlobeColors = (theme) =>
-  theme === "light"
-    ? { line: 0x9c8f80, lineOpacity: 0.3, glow: 0xc2410c, glowOpacity: 0.03 }
-    : { line: 0xe0633a, lineOpacity: 0.22, glow: 0xe0633a, glowOpacity: 0.035 };
 
 const iconTextures = [
   "/images/techGlobeIcons/c-original.svg",
@@ -38,263 +32,196 @@ const iconTextures = [
   "/images/techGlobeIcons/mysql.svg",
 ];
 
-const disposeObject = (object) => {
-  object.traverse((child) => {
-    if (child.geometry) child.geometry.dispose();
+function createFibonacciSphere(samples) {
+  const pts = [];
+  const offset = 2 / samples;
+  const increment = Math.PI * (3 - Math.sqrt(5));
+  for (let i = 0; i < samples; i++) {
+    const y = i * offset - 1 + offset / 2;
+    const r = Math.sqrt(1 - y * y);
+    const phi = i * increment;
+    pts.push({ x: Math.cos(phi) * r, y, z: Math.sin(phi) * r });
+  }
+  return pts;
+}
 
-    const materials = child.material
-      ? Array.isArray(child.material)
-        ? child.material
-        : [child.material]
-      : [];
+const unitPoints = createFibonacciSphere(iconTextures.length);
+const edges = [];
+for (let i = 0; i < unitPoints.length; i++) {
+  for (let j = i + 1; j < unitPoints.length; j++) {
+    const dx = unitPoints[i].x - unitPoints[j].x;
+    const dy = unitPoints[i].y - unitPoints[j].y;
+    const dz = unitPoints[i].z - unitPoints[j].z;
+    if (Math.hypot(dx, dy, dz) < 0.75) edges.push([i, j]);
+  }
+}
 
-    materials.forEach((material) => {
-      if (material.map) material.map.dispose();
-      material.dispose();
-    });
-  });
-};
+const getPalette = (theme) =>
+  theme === "light"
+    ? {
+        line: "rgba(156, 143, 128, 0.28)",
+        glow: "rgba(194, 65, 12, 0.055)",
+      }
+    : {
+        line: "rgba(224, 99, 58, 0.22)",
+        glow: "rgba(224, 99, 58, 0.075)",
+      };
 
 const SkillTagCloud = ({ fallback }) => {
   const { theme } = useContext(ThemeContext) || { theme: "dark" };
   const [unavailable, setUnavailable] = useState(false);
-  const containerRef = useRef(null);
+  const canvasRef = useRef(null);
   const sectionRef = useRef(null);
   const themeRef = useRef(theme);
-  const lineMaterialRef = useRef(null);
-  const glowMaterialRef = useRef(null);
 
   useEffect(() => {
     themeRef.current = theme;
-    const colors = getGlobeColors(theme);
-    if (lineMaterialRef.current) {
-      lineMaterialRef.current.color.setHex(colors.line);
-      lineMaterialRef.current.opacity = colors.lineOpacity;
-    }
-    if (glowMaterialRef.current) {
-      glowMaterialRef.current.color.setHex(colors.glow);
-      glowMaterialRef.current.opacity = colors.glowOpacity;
-    }
   }, [theme]);
 
   useEffect(() => {
-    const canvas = containerRef.current;
+    const canvas = canvasRef.current;
     const section = sectionRef.current;
     if (unavailable || !canvas) return;
 
-    const isMobile = window.matchMedia("(max-width: 768px)").matches;
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(75, 1, 1, 1000);
-    let renderer;
-    try {
-      renderer = new THREE.WebGLRenderer({
-        antialias: !isMobile,
-        alpha: true,
-        powerPreference: "default",
-      });
-    } catch {
+    const ctx = canvas.getContext("2d");
+    if (!ctx) {
       setUnavailable(true);
       return;
     }
-    renderer.setSize(375, 375);
-    renderer.setPixelRatio(
-      Math.min(window.devicePixelRatio, isMobile ? 1.25 : 1.75),
-    );
-    canvas.appendChild(renderer.domElement);
 
-    const domElement = renderer.domElement;
-    const handleContextLost = () => setUnavailable(true);
-    domElement.addEventListener("webglcontextlost", handleContextLost);
-    const images = [];
-    const group = new THREE.Group();
-    const sprites = [];
-    const radius = 27;
-    const size = 6;
-    let loadedCount = 0;
+    const isMobile = window.matchMedia("(max-width: 768px)").matches;
+    const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
+    const cssSize = Math.min(canvas.parentElement?.clientWidth || 340, 360);
+
+    canvas.width = Math.round(cssSize * dpr);
+    canvas.height = Math.round(cssSize * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const cx = cssSize / 2;
+    const cy = cssSize / 2;
+    const radius = cssSize * 0.36;
+    const baseIconSize = cssSize * 0.088;
+    const fov = 3.2;
+
+    const loadedImages = new Array(iconTextures.length).fill(null);
+    const images = iconTextures.map((url, idx) => {
+      const img = new Image();
+      img.decoding = "async";
+      img.onload = () => {
+        loadedImages[idx] = img;
+      };
+      img.src = import.meta.env.BASE_URL + url.slice(1);
+      return img;
+    });
+
+    let rotX = 0.2;
+    let rotY = 0;
+    let isDragging = false;
+    let prevX = 0;
+    let prevY = 0;
     let rafId = null;
     let isInView = true;
     let isPageVisible = !document.hidden;
 
-    function fibonacciSpherePoints(samples, sphereRadius) {
-      const points = [];
-      const offset = 2 / samples;
-      const increment = Math.PI * (3 - Math.sqrt(5));
+    const projected = unitPoints.map(() => ({ x: 0, y: 0, z: 0, s: 1, idx: 0 }));
 
-      for (let i = 0; i < samples; i++) {
-        const y = i * offset - 1 + offset / 2;
-        const r = Math.sqrt(1 - y * y);
-        const phi = i * increment;
-        const x = Math.cos(phi) * r;
-        const z = Math.sin(phi) * r;
-        points.push(
-          new THREE.Vector3(
-            x * sphereRadius,
-            y * sphereRadius,
-            z * sphereRadius,
-          ),
-        );
-      }
-      return points;
-    }
+    const draw = () => {
+      ctx.clearRect(0, 0, cssSize, cssSize);
+      const palette = getPalette(themeRef.current);
 
-    const points = fibonacciSpherePoints(iconTextures.length, radius);
+      const grad = ctx.createRadialGradient(cx, cy, radius * 0.15, cx, cy, radius * 1.18);
+      grad.addColorStop(0, palette.glow);
+      grad.addColorStop(1, "transparent");
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius * 1.18, 0, Math.PI * 2);
+      ctx.fill();
 
-    const connectIconsWithLines = () => {
-      if (isMobile || sprites.length < 2) return;
+      const cosY = Math.cos(rotY);
+      const sinY = Math.sin(rotY);
+      const cosX = Math.cos(rotX);
+      const sinX = Math.sin(rotX);
 
-      const colors = getGlobeColors(themeRef.current);
-      const lineMaterial = new THREE.LineBasicMaterial({
-        color: colors.line,
-        transparent: true,
-        opacity: colors.lineOpacity,
-      });
-      lineMaterialRef.current = lineMaterial;
-
-      for (let i = 0; i < sprites.length; i++) {
-        for (let j = i + 1; j < sprites.length; j++) {
-          const pos1 = sprites[i].position;
-          const pos2 = sprites[j].position;
-          const distance = pos1.distanceTo(pos2);
-
-          if (distance < radius * 0.75) {
-            const geometry = new THREE.BufferGeometry().setFromPoints([
-              pos1.clone(),
-              pos2.clone(),
-            ]);
-            group.add(new THREE.Line(geometry, lineMaterial));
-          }
-        }
-      }
-    };
-
-    iconTextures.forEach((url, i) => {
-      const loadPath = url.startsWith("http")
-        ? url
-        : import.meta.env.BASE_URL + url.slice(1);
-
-      const img = new Image(128, 128);
-      images.push(img);
-      if (loadPath.startsWith("http")) {
-        img.crossOrigin = "anonymous";
+      for (let i = 0; i < unitPoints.length; i++) {
+        const p = unitPoints[i];
+        const x1 = p.x * cosY + p.z * sinY;
+        const z1 = -p.x * sinY + p.z * cosY;
+        const y2 = p.y * cosX - z1 * sinX;
+        const z2 = p.y * sinX + z1 * cosX;
+        const scale = fov / (fov - z2);
+        const out = projected[i];
+        out.x = cx + x1 * radius * scale;
+        out.y = cy + y2 * radius * scale;
+        out.z = z2;
+        out.s = scale;
+        out.idx = i;
       }
 
-      const handleImageLoaded = () => {
-        const textureCanvas = document.createElement("canvas");
-        textureCanvas.width = 128;
-        textureCanvas.height = 128;
-        const ctx = textureCanvas.getContext("2d");
-
-        if (!ctx) {
-          img.onerror();
-          return;
+      if (!isMobile) {
+        ctx.strokeStyle = palette.line;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (let k = 0; k < edges.length; k++) {
+          const a = projected[edges[k][0]];
+          const b = projected[edges[k][1]];
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
         }
-        ctx.clearRect(0, 0, 128, 128);
-        ctx.drawImage(img, 0, 0, 128, 128);
+        ctx.stroke();
+      }
 
-        const texture = new THREE.CanvasTexture(textureCanvas);
-        texture.magFilter = THREE.NearestFilter;
-        texture.minFilter = THREE.NearestFilter;
-        texture.needsUpdate = true;
-
-        const sprite = new THREE.Sprite(
-          new THREE.SpriteMaterial({
-            map: texture,
-            transparent: true,
-            depthTest: true,
-          }),
-        );
-        sprite.scale.set(size, size, 1);
-        sprite.position.copy(points[i]);
-
-        group.add(sprite);
-        sprites.push(sprite);
-
-        loadedCount++;
-        if (loadedCount === iconTextures.length) {
-          connectIconsWithLines();
-        }
-      };
-
-      img.onload = handleImageLoaded;
-      img.onerror = () => {
-        loadedCount++;
-        if (loadedCount === iconTextures.length) {
-          connectIconsWithLines();
-        }
-      };
-
-      img.src = loadPath;
-    });
-
-    scene.add(group);
-    camera.position.z = 50;
-
-    const colors = getGlobeColors(themeRef.current);
-    const glowGeometry = new THREE.SphereGeometry(radius + 3.5, 16, 16);
-    const glowMaterial = new THREE.MeshBasicMaterial({
-      color: colors.glow,
-      transparent: true,
-      opacity: colors.glowOpacity,
-      side: THREE.BackSide,
-    });
-    glowMaterialRef.current = glowMaterial;
-    scene.add(new THREE.Mesh(glowGeometry, glowMaterial));
-
-    let isDragging = false;
-    let prevMouse = { x: 0, y: 0 };
-
-    const onMouseDown = (e) => {
-      isDragging = true;
-      prevMouse = { x: e.clientX, y: e.clientY };
-    };
-    const onMouseUp = () => {
-      isDragging = false;
+      const order = [...projected].sort((a, b) => a.z - b.z);
+      for (let i = 0; i < order.length; i++) {
+        const item = order[i];
+        const img = loadedImages[item.idx];
+        if (!img) continue;
+        const size = baseIconSize * item.s;
+        ctx.globalAlpha = 0.38 + 0.62 * ((item.z + 1) * 0.5);
+        ctx.drawImage(img, item.x - size / 2, item.y - size / 2, size, size);
+      }
+      ctx.globalAlpha = 1;
     };
 
-    const onMouseMove = (e) => {
-      if (!isDragging) return;
-      const dx = e.clientX - prevMouse.x;
-      const dy = e.clientY - prevMouse.y;
-      group.rotation.y += dx * 0.005;
-      group.rotation.x += dy * 0.005;
-      prevMouse = { x: e.clientX, y: e.clientY };
-    };
-
-    const shouldAnimate = () =>
-      isInView && isPageVisible;
+    const shouldAnimate = () => isInView && isPageVisible;
 
     const animate = () => {
       if (!shouldAnimate()) {
         rafId = null;
         return;
       }
-
+      if (!isDragging) rotY += 0.0045;
+      draw();
       rafId = requestAnimationFrame(animate);
-
-      if (!isDragging) group.rotation.y += 0.005;
-
-      for (let i = 0; i < group.children.length; i++) {
-        const obj = group.children[i];
-        if (obj instanceof THREE.Sprite) obj.lookAt(camera.position);
-      }
-
-      renderer.render(scene, camera);
     };
 
     const startAnimation = () => {
       if (!rafId && shouldAnimate()) animate();
     };
 
-    const visibilityObserver = new IntersectionObserver(
+    const onPointerDown = (e) => {
+      isDragging = true;
+      prevX = e.clientX;
+      prevY = e.clientY;
+    };
+    const onPointerMove = (e) => {
+      if (!isDragging) return;
+      rotY += (e.clientX - prevX) * 0.006;
+      rotX += (e.clientY - prevY) * 0.006;
+      prevX = e.clientX;
+      prevY = e.clientY;
+    };
+    const onPointerUp = () => {
+      isDragging = false;
+    };
+
+    const observer = new IntersectionObserver(
       ([entry]) => {
         isInView = entry.isIntersecting;
         if (isInView) startAnimation();
       },
       { threshold: 0.05 },
     );
-
-    if (section) visibilityObserver.observe(section);
+    if (section) observer.observe(section);
 
     const onVisibilityChange = () => {
       isPageVisible = !document.hidden;
@@ -302,42 +229,28 @@ const SkillTagCloud = ({ fallback }) => {
     };
 
     document.addEventListener("visibilitychange", onVisibilityChange);
-
-    domElement.addEventListener("mousedown", onMouseDown);
-    window.addEventListener("mouseup", onMouseUp);
-    domElement.addEventListener("mousemove", onMouseMove);
+    canvas.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("pointerup", onPointerUp);
 
     startAnimation();
 
     return () => {
       if (rafId) cancelAnimationFrame(rafId);
-      visibilityObserver.disconnect();
+      observer.disconnect();
       document.removeEventListener("visibilitychange", onVisibilityChange);
-      domElement.removeEventListener("mousedown", onMouseDown);
-      window.removeEventListener("mouseup", onMouseUp);
-      domElement.removeEventListener("mousemove", onMouseMove);
-
-      domElement.removeEventListener("webglcontextlost", handleContextLost);
-      for (const image of images) {
-        image.onload = null;
-        image.onerror = null;
-      }
-      lineMaterialRef.current = null;
-      glowMaterialRef.current = null;
-      disposeObject(scene);
-      renderer.dispose();
-
-      if (canvas.contains(domElement)) {
-        canvas.removeChild(domElement);
-      }
+      canvas.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerup", onPointerUp);
+      for (const img of images) img.onload = null;
     };
   }, [unavailable]);
 
   if (unavailable) return fallback;
 
   return (
-    <div aria-hidden="true" ref={sectionRef} className="iconssphear-section fade-in">
-      <div className="iconssphear-tag-cloud" ref={containerRef}></div>
+    <div aria-hidden="true" ref={sectionRef} className="iconssphear-section">
+      <canvas ref={canvasRef} className="iconssphear-canvas" />
     </div>
   );
 };

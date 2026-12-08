@@ -199,8 +199,9 @@ body.dark .availability-badge {
 .hero-visual {
   display: grid;
   place-items: center;
-  width: min(100%, 375px);
+  width: min(100%, 360px);
   aspect-ratio: 1;
+  contain: layout style;
 }
 
 .hero-skills {

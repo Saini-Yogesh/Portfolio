@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import "./ProjectItemCSS.css";
 
 const Projectitem = (props) => {
@@ -15,15 +14,10 @@ const Projectitem = (props) => {
   const isImageLeft = index % 2 !== 0;
 
   return (
-    <motion.div
+    <div
       className={`project-card ${isImageLeft ? "reverse" : ""}`}
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{
-        duration: 0.6,
-        ease: "easeOut",
-        delay: index * 0.1,
-      }}
+      data-reveal="up"
+      style={{ "--reveal-delay": `${Math.min(index, 3) * 70}ms` }}
     >
       <div className="project-content">
         <div className="project-details">
@@ -31,40 +25,30 @@ const Projectitem = (props) => {
           <h3 className="project-title">{name}</h3>
           <p>{description}</p>
           <div className="tech-tags">
-            {languages.split("|").map((lang, tagIndex) => (
-              <motion.span
-                key={lang.trim()}
-                className="tech-tag"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2 + tagIndex * 0.05 }}
-              >
+            {languages.split("|").map((lang) => (
+              <span key={lang.trim()} className="tech-tag">
                 {lang.trim()}
-              </motion.span>
+              </span>
             ))}
           </div>
           <div className="project-buttons">
-            <motion.a
+            <a
               href={sourceCodeLink}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-primary shine-button"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
             >
               GitHub ↗
-            </motion.a>
+            </a>
             {deployedLink && (
-              <motion.a
+              <a
                 href={deployedLink}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-secondary shine-button"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
               >
                 Live Demo ↗
-              </motion.a>
+              </a>
             )}
           </div>
         </div>
@@ -83,7 +67,7 @@ const Projectitem = (props) => {
           </div>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 };
 

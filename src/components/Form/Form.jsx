@@ -1,7 +1,6 @@
 import React, { useRef, useState } from "react";
 import { FaSpinner, FaUser } from "react-icons/fa6";
 import "./FormCSS.css";
-import { motion } from "framer-motion";
 
 const Form = () => {
   const [formData, setFormData] = useState({
@@ -51,49 +50,15 @@ const Form = () => {
     }
   };
 
-  const fieldAnim = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.4 } },
-  };
-
   return (
-    <motion.div
-      className="contact-form"
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ amount: 0.3 }}
-      variants={{
-        hidden: { opacity: 0, y: 40 },
-        visible: { opacity: 1, y: 0, transition: { duration: 0.8 } },
-      }}
-    >
-      <motion.h2
-        id="contact-heading"
-        initial="hidden"
-        whileInView="visible"
-        variants={{
-          hidden: { opacity: 0, y: -20 },
-          visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
-        }}
-      >
+    <div className="contact-form" data-reveal="up">
+      <h2 id="contact-heading" data-reveal="fade">
         <FaUser aria-hidden="true" /> Contact Me
-      </motion.h2>
+      </h2>
 
-      <motion.form
-        onSubmit={handleSubmit}
-        initial="hidden"
-        whileInView="visible"
-        variants={{
-          hidden: {},
-          visible: {
-            transition: {
-              staggerChildren: 0.15,
-            },
-          },
-        }}
-      >
+      <form onSubmit={handleSubmit}>
         <div role="status" aria-atomic="true">
-          {status === "sending" && <p className="status-message">Sending your messageâ€¦</p>}
+          {status === "sending" && <p className="status-message">Sending your message…</p>}
           {status === "success" && (
             <p className="status-message success">Message sent successfully!</p>
           )}
@@ -107,11 +72,8 @@ const Form = () => {
           )}
         </div>
 
-        <motion.div className="row" variants={fieldAnim}>
-          <motion.div
-            className="form-group floating-group"
-            variants={fieldAnim}
-          >
+        <div className="row" data-reveal="up" style={{ "--reveal-delay": "60ms" }}>
+          <div className="form-group floating-group">
             <input
               type="text"
               id="user_name"
@@ -123,11 +85,8 @@ const Form = () => {
             />
             <label htmlFor="user_name">Name</label>
             <span className="input-focus-line"></span>
-          </motion.div>
-          <motion.div
-            className="form-group floating-group"
-            variants={fieldAnim}
-          >
+          </div>
+          <div className="form-group floating-group">
             <input
               type="email"
               id="user_email"
@@ -139,10 +98,10 @@ const Form = () => {
             />
             <label htmlFor="user_email">Email</label>
             <span className="input-focus-line"></span>
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
 
-        <motion.div className="form-group floating-group" variants={fieldAnim}>
+        <div className="form-group floating-group" data-reveal="up" style={{ "--reveal-delay": "120ms" }}>
           <input
             type="text"
             id="subject"
@@ -153,9 +112,9 @@ const Form = () => {
           />
           <label htmlFor="subject">Subject</label>
           <span className="input-focus-line"></span>
-        </motion.div>
+        </div>
 
-        <motion.div className="form-group floating-group" variants={fieldAnim}>
+        <div className="form-group floating-group" data-reveal="up" style={{ "--reveal-delay": "180ms" }}>
           <textarea
             id="message"
             name="message"
@@ -167,14 +126,11 @@ const Form = () => {
           ></textarea>
           <label htmlFor="message">Message...</label>
           <span className="input-focus-line"></span>
-        </motion.div>
+        </div>
 
-        <motion.button
+        <button
           type="submit"
           disabled={buttonBlock}
-          whileHover={{ scale: buttonBlock ? 1 : 1.05 }}
-          whileTap={{ scale: buttonBlock ? 1 : 0.95 }}
-          variants={fieldAnim}
           style={{
             opacity: buttonBlock ? 0.6 : 1,
             cursor: buttonBlock ? "not-allowed" : "pointer",
@@ -189,9 +145,9 @@ const Form = () => {
           ) : (
             "Submit"
           )}
-        </motion.button>
-      </motion.form>
-    </motion.div>
+        </button>
+      </form>
+    </div>
   );
 };
 

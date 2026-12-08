@@ -1,5 +1,4 @@
 import React from "react";
-import { motion } from "framer-motion";
 import { FaUserGraduate } from "react-icons/fa6";
 import "./EducationCSS.css";
 
@@ -30,40 +29,20 @@ const educationData = [
   },
 ];
 
-const itemVariants = {
-  hidden: { y: 20, opacity: 0 },
-  visible: {
-    y: 0,
-    opacity: 1,
-    transition: { type: "spring", stiffness: 100 },
-  },
-  hover: {
-    y: -6,
-    transition: { type: "spring", stiffness: 400, damping: 15 },
-  },
-};
-
 const Education = () => {
   return (
     <div id="Education" className="education-section">
-      <motion.h2
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 1, ease: "easeOut" }}
-      >
+      <h2 data-reveal="fade">
         <FaUserGraduate aria-hidden="true" /> Education
-      </motion.h2>
+      </h2>
 
       <div className="education-list">
         {educationData.map((item, index) => (
-          <motion.div
+          <div
             key={index}
             className="education-item"
-            variants={itemVariants}
-            initial="hidden"
-            whileInView="visible"
-            whileHover="hover"
-            viewport={{ amount: 0.2, once: true }}
+            data-reveal="pop"
+            style={{ "--reveal-delay": `${index * 70}ms` }}
           >
             <div className="education-row">
               <span className="institute">{item.institute}</span>
@@ -73,7 +52,7 @@ const Education = () => {
               <span className="degree">{item.degree}</span>
               <span className="year">{item.year}</span>
             </div>
-          </motion.div>
+          </div>
         ))}
       </div>
     </div>

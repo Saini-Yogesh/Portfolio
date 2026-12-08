@@ -146,9 +146,14 @@
 
 .toggle-button {
   color: var(--accent) !important;
-  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin-top: 0.5rem;
+  font: inherit;
   font-weight: 600;
-  margin-left: 0.5rem;
+  cursor: pointer;
+  display: inline-block;
   transition: color 0.2s ease;
 }
 
