@@ -71,9 +71,20 @@ const calculateDuration = (durationStr) => {
 const Experience = () => {
   const experiences = [
     {
+      role: "🚀 Full-Stack Developer",
+      organization: "Ciper Analytics Pvt. Ltd",
+      duration: "Sep 2026 – Present",
+      details: [
+        "Build end-to-end full-stack web applications and scalable Node.js backend services with RESTful APIs to power core product workflows.",
+        "Design and integrate knowledge graph architectures to enable personalized views, contextual insights, and tailored user experiences.",
+        "Develop custom web scrapers and automated data-extraction pipelines based on evolving business and product requirements.",
+        "Work across diverse engineering areas in a fast-paced startup environment, taking ownership from architecture and API design to deployment.",
+      ],
+    },
+    {
       role: "📊 Data Engineering Intern",
       organization: "Vivriti Capital Pvt. Ltd",
-      duration: "Jan 2026 – Present",
+      duration: "Jan 2026 – July 2026",
       details: [
         "Developed and optimized data pipelines for co-lending and NBFC loan datasets using SQL, PySpark, and Databricks.",
         "Engineered automated DQI systems to monitor fill rates, schema validation, and missing data across financial tables.",
